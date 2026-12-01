@@ -102,6 +102,13 @@ class AlarmNotificationHelper(private val context: Context) {
     }
 
     /**
+     * Removes any missed/replaced notification previously posted for the alarm.
+     */
+    fun hideMissedAlarmNotification(alarmId: Int) {
+        context.notificationManager.cancel(MISSED_ALARM_NOTIFICATION_TAG, alarmId)
+    }
+
+    /**
      * Posts a notification for a missed alarm (auto-dismissed).
      */
     fun postMissedAlarmNotification(missedAlarm: Alarm) {

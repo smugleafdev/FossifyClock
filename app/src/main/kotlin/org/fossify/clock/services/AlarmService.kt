@@ -76,6 +76,7 @@ class AlarmService : Service() {
     }
 
     private fun startNewAlarm(newAlarm: Alarm) {
+        notificationHelper.hideMissedAlarmNotification(newAlarm.id)
         startForeground(
             ALARM_NOTIFICATION_ID,
             notificationHelper.buildActiveAlarmNotification(newAlarm)

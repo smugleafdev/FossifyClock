@@ -189,7 +189,11 @@ fun Context.showRemainingTimeMessage(triggerInMillis: Long) {
     )
 }
 
-fun Context.setupAlarmClock(alarm: Alarm, triggerTimeMillis: Long) {
+fun Context.setupAlarmClock(
+    alarm: Alarm,
+    triggerTimeMillis: Long,
+    showUpcomingNotification: Boolean = true,
+) {
     val alarmManager = alarmManager
     try {
         hideNotification(getUpcomingAlarmNotificationId(alarm.id))
@@ -199,6 +203,10 @@ fun Context.setupAlarmClock(alarm: Alarm, triggerTimeMillis: Long) {
             getOpenAlarmTabIntent(),
             getAlarmIntent(alarm)
         )
+
+        if (!showUpcomingNotification) {
+            return
+        }
 
         // show a notification to allow dismissing the alarm 10 minutes before it actually triggers
         val dismissalTriggerTime =

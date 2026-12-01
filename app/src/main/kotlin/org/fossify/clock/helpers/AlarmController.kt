@@ -166,7 +166,11 @@ class AlarmController(
                     .apply { add(Calendar.MINUTE, snoozeMinutes) }
                     .timeInMillis
 
-                context.setupAlarmClock(alarm = alarm, triggerTimeMillis = triggerTimeMillis)
+                context.setupAlarmClock(
+                    alarm = alarm,
+                    triggerTimeMillis = triggerTimeMillis,
+                    showUpcomingNotification = false
+                )
             }
 
             notifyObservers()
