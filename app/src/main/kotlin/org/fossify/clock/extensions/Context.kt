@@ -192,6 +192,7 @@ fun Context.showRemainingTimeMessage(triggerInMillis: Long) {
 fun Context.setupAlarmClock(alarm: Alarm, triggerTimeMillis: Long) {
     val alarmManager = alarmManager
     try {
+        hideNotification(getUpcomingAlarmNotificationId(alarm.id))
         AlarmManagerCompat.setAlarmClock(
             alarmManager,
             triggerTimeMillis,
@@ -283,6 +284,7 @@ fun Context.cancelAlarmClock(alarm: Alarm) {
     val alarmManager = alarmManager
     alarmManager.cancel(getAlarmIntent(alarm))
     alarmManager.cancel(getUpcomingAlarmPendingIntent(alarm))
+    hideNotification(getUpcomingAlarmNotificationId(alarm.id))
 }
 
 fun Context.hideNotification(id: Int) {

@@ -39,6 +39,10 @@ class UpcomingAlarmReceiver : BroadcastReceiver() {
             return
         }
 
+        if (!alarm.isEnabled) {
+            return
+        }
+
         val alarmTime = getTimeOfNextAlarm(alarm)
         if (alarmTime == null) {
             android.util.Log.w("UpcomingAlarmReceiver", "Alarm $alarmId has no next occurrence")
@@ -50,7 +54,7 @@ class UpcomingAlarmReceiver : BroadcastReceiver() {
         val pattern = if (context.config.use24HourFormat) FORMAT_24H else FORMAT_12H
         val formattedTime = SimpleDateFormat(pattern, Locale.getDefault()).format(alarmTime.time)
         var alarmString = "$dayOfWeek $formattedTime"
-        val label = context.dbHelper.getAlarmWithId(alarmId)?.label.orEmpty()
+        val label = alarm.label
         if (label.isNotEmpty()) {
             alarmString = "$alarmString - $label"
         }
